@@ -3,9 +3,8 @@
   <br/>
   <img src="assets/maelstrom.png" width="120" alt="Maelstrom" />
   <h1>Maelstrom 2.0</h1>
-  <p><em>Kernel C2. Post-quantum TLS. Full EDR evasion guarantee. An AI agent runs the stack through mop.</em></p>
+  <p><em>Post-quantum TLS. An AI agent runs the stack through mop.</em></p>
   <p>
-    <img src="https://img.shields.io/badge/KERNEL-LPE%20%7C%20BYOVD%20%7C%20UNKILL-2ee6d6?style=flat-square&labelColor=071018" alt="KERNEL"/>
     <img src="https://img.shields.io/badge/C2-ML--KEM--1024%20CNSA%202.0-7c5cff?style=flat-square&labelColor=071018" alt="ML-KEM-1024"/>
     <img src="https://img.shields.io/badge/UET%202.0-FULL%20EDR%20EVASION%20GUARANTEE-e8d9b8?style=flat-square&labelColor=071018" alt="UET 2.0"/>
     <img src="https://img.shields.io/badge/mop-AI%20operator-2ee6d6?style=flat-square&labelColor=071018" alt="AI mop"/>
@@ -51,7 +50,7 @@ Lab-proven next to Sysmon / Wazuh. Each implant build has its own hash class.
 | | Cobalt Strike | **Maelstrom 2.0** |
 |---|---|---|
 | Implant ID | Public Beacon YARA | **Per-build HASH_KEY / HASH_MUL** |
-| Ring | User-mode Beacon | **Kernel LPE + BYOVD + Unkill PPL** |
+| Ring | User-mode Beacon | **User-mode implant** |
 | C2 crypto | Classic TLS | **TLS 1.3 hybrid ML-KEM-768 / ML-KEM-1024 (CNSA 2.0)** |
 | Sleep | Sleepmask | **WaitCrypt + DeathSleep NX + SecMap** |
 | Loader | Reflective / classic RWX | **SignerQuiet — SEC_IMAGE System32** |
@@ -71,7 +70,7 @@ Lab-proven next to Sysmon / Wazuh. Each implant build has its own hash class.
 
 mop is a first-class operator seat, built for an AI agent. JSON in, JSON out. The Qt GUI stays logged in.
 
-The agent drives sessions, Generate, listeners, BOF modules, and the kernel kit (`lpe` / `unkill` / `byovd`). Unhealthy sessions return 409. Destructive tasks need an explicit confirm.
+The agent drives sessions, Generate, listeners, and BOF modules. Unhealthy sessions return 409. Destructive tasks need an explicit confirm.
 
 <p align="center">
   <img src="assets/screenshots/mop-cli.png" width="92%" alt="mop CLI JSON" />
@@ -98,21 +97,9 @@ Classical X25519 / P-384 stay as fallback for older Schannel.
 
 ---
 
-## Kernel stack
+## Kernel
 
-<p align="center">
-  <img src="assets/kernel-stack.jpg" width="92%" alt="Kernel stack" />
-</p>
-
-Ring 0 is a first-class Generate path.
-
-| Module | Job |
-|--------|-----|
-| **Kernel LPE** | DirectIo + MSR. Token steal. Windows 10 / 11 24H2+ |
-| **BYOVD** | Leftover-signed driver load, Generate-linked |
-| **Unkill** | Fileless DKOM — PPL WinSystem, process armor |
-| **NOFILTER** | Kernel print-spooler LPE |
-| **KDU / DSE** | DSE play via the kernel operator kit |
+Withdrawn. A medium-integrity user cannot load a kernel driver. BYOVD and kernel LPE are not capabilities of this product. Earlier text that said otherwise was wrong.
 
 ---
 
@@ -127,7 +114,7 @@ Ring 0 is a first-class Generate path.
 | Qt GUI | Human operator, WSS |
 | **mop** | AI operator — JSON, unix socket, loopback HTTP |
 | Teamserver | Listeners + implants |
-| Implant | Windows / Linux / macOS / Kernel PE |
+| Implant | Windows / Linux / macOS |
 
 Listeners: HTTP(S), DNS, SMB, TCP, P2P. Generate in-process: exe, dll, svc, shellcode, .NET, droppers, STG1.
 
